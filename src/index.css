@@ -254,3 +254,21 @@ button.btn {
   color: #fff;
   font-family: var(--body);
 }
+
+/* Flat look: no glows, gradients or shadows */
+:root {
+  --gradient: #8b5cf6;
+  --purple-tint: #150f2e;
+  --lilac: #c4b5fd;
+}
+
+.hero { background: var(--purple-tint); }
+.hero::before { display: none; }
+
+.btn-primary { background: var(--purple); box-shadow: none; }
+.btn-primary:hover { background: #7c3aed; }
+.btn-ghost { border-color: var(--purple); color: #fff; }
+button.btn { color: #fff; }
+
+.logo-mark { background: var(--purple); }
+.to-top { background: var(--purple); box-shadow: none; }
