@@ -1,4 +1,22 @@
 function Hero() {
+  const downloadCv = async () => {
+    try {
+      const res = await fetch('/Nuhamin-Enbakum-CV.pdf')
+      if (!res.ok) throw new Error('CV not found')
+      const blob = new Blob([await res.blob()], { type: 'application/pdf' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'Nuhamin-Enbakum-CV.pdf'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+    } catch {
+      window.open('/Nuhamin-Enbakum-CV.pdf', '_blank')
+    }
+  }
+
   return (
     <section id="home" className="hero">
       <div className="hero-inner">
@@ -12,12 +30,9 @@ function Hero() {
         <div className="hero-buttons">
           <a href="#projects" className="btn btn-primary">View My Work</a>
           <a href="#contact" className="btn btn-ghost">Get In Touch →</a>
-          <a
-          href = "/Nuhamin-Menelik-CV.Pdf"
-          download = "Nuhamin-Menelik-CV.pdf"
-          className = "btn btn-ghost">
-          Download cv
-          </a>
+          <button type="button" onClick={downloadCv} className="btn btn-ghost">
+            Download CV
+          </button>
         </div>
       </div>
     </section>
