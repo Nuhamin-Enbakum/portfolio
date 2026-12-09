@@ -12,6 +12,12 @@ function Hero() {
         <div className="hero-buttons">
           <a href="#projects" className="btn btn-primary">View My Work</a>
           <a href="#contact" className="btn btn-ghost">Get In Touch →</a>
+          <a
+          href = "/Nuhamin-Menelik-CV.Pdf"
+          download = "Nuhamin-Menelik-CV.pdf"
+          className = "btn btn-ghost">
+          Download cv
+          </a>
         </div>
       </div>
     </section>
