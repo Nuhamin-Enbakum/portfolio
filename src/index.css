@@ -249,3 +249,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transition: opacity 0.2s;
 }
 .to-top.visible { opacity: 1; pointer-events: auto; }
+
+button.btn {
+  color: #fff;
+  font-family: var(--body);
+}
